@@ -37,7 +37,52 @@ console.log(hello);//error
 }
 console.log(hello) // Error, hello is not defined
 ```
-
+#### 블록 스코프(Block Scope)
+* 함수가 함수 선언식(function declaration)으로 선언되면, 현재 스코프의 최상단으로 호이스팅(hoist)
+```
+sayHello();
+function sayHello () {
+  console.log('Hello CSS-Tricks Reader!')
+}
+// This is the same as the code above
+function sayHello () {
+  console.log('Hello CSS-Tricks Reader!')
+}
+sayHello();
+```
+* 함수가 함수 표현식(function expression)으로 선언되면, 함수는 현재 스코프의 최상단으로 호이스팅 되지 않음.
+```
+sayHello();
+const sayHello = function() {
+	console.log('hello')
+}
+```
+* 함수는 서로의 스코프에 접근할 수 없다(함수들이 각각 선언되었을 때, 서로의 스코프에는 접근할수 없다)
+```
+function first () {
+  const firstFunctionVariable = 'I’m part of first'
+}
+function second () {
+  first()
+  console.log(firstFunctionVariable) // Error, firstFunctionVariable is not defined
+}
+```
+#### 네스팅된 스코프(Nested scopes)
+* 함수가 다른 함수내부에서 정의되었다면, 내부 함수는 외부함수의 변수에 접근할수 있음.
+* 이런 행동을 렉시컬 스코핑(lexical scoping) 하지만, 외부 함수는 내부함수의 변수에 접근할수 없다.
+```
+function outerFunction () {
+  const outer = 'I’m the outer function!'
+    
+  function innerFunction() {
+     const inner = 'I’m the inner function!'
+     console.log(outer) // I’m the outer function!
+  }
+    
+  console.log(inner) // Error, inner is not defined
+}
+```
+> 스코프가 어떻게 동작하는지 그림을 그려보자면, 취조실 특수 유리(단방향 투과성 유리)를 상상하시면 됩니다. 여러분이 바깥을 바라볼 수는 있지만, 바깥에 있는 사람들은 여러분을 볼 수 없죠.
 
 
 
